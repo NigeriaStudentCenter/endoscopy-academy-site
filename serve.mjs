@@ -1,0 +1,4 @@
+// Local preview: node serve.mjs, then open http://localhost:4391
+import http from 'http';import fs from 'fs';import path from 'path';import{fileURLToPath}from'url';
+const root=path.dirname(fileURLToPath(import.meta.url)),T={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',mp3:'audio/mpeg',svg:'image/svg+xml'};
+http.createServer((q,s)=>{const p=path.normalize(path.join(root,decodeURIComponent(q.url.split('?')[0])));const f=p.endsWith('/')?p+'index.html':p;if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){s.writeHead(404);return s.end('Not found')}s.writeHead(200,{'content-type':T[f.split('.').pop()]||'application/octet-stream','cache-control':'no-store'});fs.createReadStream(f).pipe(s)}).listen(process.env.PORT||4391,'127.0.0.1');
