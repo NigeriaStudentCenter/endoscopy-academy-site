@@ -9,6 +9,7 @@ A static web app with no build step. Run `node serve.mjs` and open http://localh
 - `js/team.js` learner dashboard, training given by senior nurses, department report, reminders, marked tests and manager answers
 - `js/ai.js` tutor, examiner and inspector pages. The AI rules and the main safety checks are on the server
 - `data/questions1.js` practice questions only. Never add exam questions to this public folder
+- `hospitals/` landing page for hospitals, `guide/` how-to guides, `films/` the guide films, with `pages.css` and `js/pages.js`. The film scripts and recorder are in the private server folder (`films/`), which also writes `guide/index.html`
 - `make/check.mjs` content checks: run `node make/check.mjs` after every edit
 - `make/narrate.py` records the 24 guide films (scripts are in `data/assess.js`)
 

@@ -33,7 +33,7 @@ practise:['Practise',[['lab','Simulations'],['tour','3D department'],['models','
 assess:['Assess',[['passport','Passport'],['exams','Exams'],['results','My results','any'],['stations','20 stations'],['forms','Workplace forms'],['assess','Assess someone','assessor'],['certificates','Certificates']]],
 equipment:['Equipment',[['library','Equipment'],['manuals','Manuals'],['videos','Maker films'],['assets','Asset register']]],
 inspect:['Inspect',[['readiness','Readiness'],['standards','80 JAG standards'],['cqc','CQC'],['audits','Audits'],['evidence','Evidence folders'],['inspector','Virtual inspector']]],
-manage:['Manage',[['dashboard','Dashboard','demo'],['staff','Staff','demo'],['team','Training','lead'],['report','Training report','lead'],['answers','Exam answers','manager'],['actions','Actions'],['sops','60 procedures'],['audit-log','Audit log','manager'],['approval','Approval']]],
+manage:['Manage',[['dashboard','Dashboard','demo'],['staff','Staff','demo'],['team','Training','lead'],['report','Training report','lead'],['answers','Exam answers','manager'],['actions','Actions'],['sops','60 procedures'],['audit-log','Audit log','manager'],['requests','Unit requests','owner'],['approval','Approval']]],
 tutor:['Tutor',[['ask','Ask the tutor'],['examiner','Clinical examiner'],['ai-tests','Safety tests']]]};
 let cleanup=[];const onLeave=f=>cleanup.push(f);
 let first=true;
