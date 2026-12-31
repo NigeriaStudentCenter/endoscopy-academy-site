@@ -28,12 +28,12 @@ const DISTRESS='I am sorry you are feeling this way. Please talk to someone now.
 const guard=t=>looksDistress(t)?DISTRESS:looksUrgent(t)?URGENT:looksPersonal(t)?PRIVATE:null;
 // router
 const routes=[];const route=(re,area,fn)=>routes.push({re,area,fn});
-const areas={learn:['Learn',[['my-training','My training','any'],['schools','Six schools'],['modules','12 guided modules'],['animations','Animations'],['cases','Patient cases'],['workbooks','Workbooks'],['glossary','Glossary']]],
+const areas={learn:['Learn',[['my-dashboard','My dashboard','any'],['schools','Six schools'],['modules','12 guided modules'],['animations','Animations'],['cases','Patient cases'],['workbooks','Workbooks'],['glossary','Glossary']]],
 practise:['Practise',[['lab','Simulations'],['tour','3D department'],['models','3D equipment']]],
 assess:['Assess',[['passport','Passport'],['exams','Exams'],['results','My results','any'],['stations','20 stations'],['forms','Workplace forms'],['assess','Assess someone','assessor'],['certificates','Certificates']]],
 equipment:['Equipment',[['library','Equipment'],['manuals','Manuals'],['videos','Maker films'],['assets','Asset register']]],
 inspect:['Inspect',[['readiness','Readiness'],['standards','80 JAG standards'],['cqc','CQC'],['audits','Audits'],['evidence','Evidence folders'],['inspector','Virtual inspector']]],
-manage:['Manage',[['dashboard','Dashboard','demo'],['staff','Staff','demo'],['team','Training','lead'],['answers','Exam answers','manager'],['actions','Actions'],['sops','60 procedures'],['audit-log','Audit log','manager'],['approval','Approval']]],
+manage:['Manage',[['dashboard','Dashboard','demo'],['staff','Staff','demo'],['team','Training','lead'],['report','Training report','lead'],['answers','Exam answers','manager'],['actions','Actions'],['sops','60 procedures'],['audit-log','Audit log','manager'],['approval','Approval']]],
 tutor:['Tutor',[['ask','Ask the tutor'],['examiner','Clinical examiner'],['ai-tests','Safety tests']]]};
 let cleanup=[];const onLeave=f=>cleanup.push(f);
 let first=true;

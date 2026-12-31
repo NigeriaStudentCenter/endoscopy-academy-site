@@ -160,3 +160,6 @@ EA.validation=[
 ['Digital and AI safety','Clinical safety officer and information governance lead','Assess DCB0129 and DCB0160, data protection impact, access control, model version, hazard log and remaining risk.'],
 ['Final release','Accountable service lead','Check signatures, closed actions, approved versions, review date, restrictions and withdrawal owner.']
 ];
+// Certificates: name, school, exams needed, forms needed, planned hours. The server checks these before it issues one.
+EA.certs=[['Endoscopy Nursing Foundations',1,[1,2,4,7,8],[1,2,4],45],['Endoscopy Patient Assessment and Recovery',1,[4,7,8,10],[3,6,14,15,16],40],['Gastrointestinal Endoscopy Assistance',2,[3,5,6],[7,8,13],90],['Endoscope Decontamination Awareness',3,[9,11],[17,18,21],60],['Endoscopy Equipment Operations',4,[3,11],[23,24],80],['Endoscopy Inspection Readiness',5,[12],[25],40],['Endoscopy Leadership and Quality Management',6,[12],[1,25],40],['Advanced: Endoscopy Clinical Practice Education',0,[0,1,2,3,4,5,6,7,8,9,10,11,12],[1,16,25],60]];
+EA.certLessons=i=>{const s=EA.certs[i][1];return s?EA.all.filter(l=>l.school===s&&(i!==0||+l.id.split('.')[1]<=5)&&(i!==1||+l.id.split('.')[1]>3)):[]};

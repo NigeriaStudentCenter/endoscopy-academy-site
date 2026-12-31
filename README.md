@@ -6,7 +6,7 @@ A static web app with no build step. Run `node serve.mjs` and open http://localh
 - `js/simdata.js` the 53 simulations, `js/sims.js` the engines that run them, `js/rooms.js` hazard rooms
 - `js/anim.js` 16 animations, `js/three-scenes.js` 3D models (generic, not any maker's product)
 - `js/account.js` sign-in, saved progress, exams, assessor and manager pages. The rules, exam answers and staff records are on a private server, not in this folder
-- `js/team.js` training given by senior nurses, learner progress, marked tests and manager answers
+- `js/team.js` learner dashboard, training given by senior nurses, department report, reminders, marked tests and manager answers
 - `js/ai.js` tutor, examiner and inspector pages. The AI rules and the main safety checks are on the server
 - `data/questions1.js` practice questions only. Never add exam questions to this public folder
 - `make/check.mjs` content checks: run `node make/check.mjs` after every edit
