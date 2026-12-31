@@ -28,12 +28,12 @@ const DISTRESS='I am sorry you are feeling this way. Please talk to someone now.
 const guard=t=>looksDistress(t)?DISTRESS:looksUrgent(t)?URGENT:looksPersonal(t)?PRIVATE:null;
 // router
 const routes=[];const route=(re,area,fn)=>routes.push({re,area,fn});
-const areas={learn:['Learn',[['schools','Six schools'],['modules','12 guided modules'],['animations','Animations'],['cases','Patient cases'],['workbooks','Workbooks'],['glossary','Glossary']]],
+const areas={learn:['Learn',[['my-training','My training','any'],['schools','Six schools'],['modules','12 guided modules'],['animations','Animations'],['cases','Patient cases'],['workbooks','Workbooks'],['glossary','Glossary']]],
 practise:['Practise',[['lab','Simulations'],['tour','3D department'],['models','3D equipment']]],
-assess:['Assess',[['passport','Passport'],['exams','Exams'],['stations','20 stations'],['forms','Workplace forms'],['assess','Assess someone','assessor'],['certificates','Certificates']]],
+assess:['Assess',[['passport','Passport'],['exams','Exams'],['results','My results','any'],['stations','20 stations'],['forms','Workplace forms'],['assess','Assess someone','assessor'],['certificates','Certificates']]],
 equipment:['Equipment',[['library','Equipment'],['manuals','Manuals'],['videos','Maker films'],['assets','Asset register']]],
 inspect:['Inspect',[['readiness','Readiness'],['standards','80 JAG standards'],['cqc','CQC'],['audits','Audits'],['evidence','Evidence folders'],['inspector','Virtual inspector']]],
-manage:['Manage',[['dashboard','Dashboard'],['staff','Staff'],['actions','Actions'],['sops','60 procedures'],['audit-log','Audit log','manager'],['approval','Approval']]],
+manage:['Manage',[['dashboard','Dashboard','demo'],['staff','Staff','demo'],['team','Training','lead'],['answers','Exam answers','manager'],['actions','Actions'],['sops','60 procedures'],['audit-log','Audit log','manager'],['approval','Approval']]],
 tutor:['Tutor',[['ask','Ask the tutor'],['examiner','Clinical examiner'],['ai-tests','Safety tests']]]};
 let cleanup=[];const onLeave=f=>cleanup.push(f);
 let first=true;
@@ -41,7 +41,7 @@ function go(){
  const h=decodeURIComponent(location.hash.slice(1))||'home';if(h==='main-content')return;
  cleanup.forEach(f=>{try{f()}catch(e){}});cleanup=[];
  const r=routes.find(r=>r.re.test(h))||routes.find(r=>r.re.test('home')),m=h.match(r.re)||[];
- $('#nav').innerHTML=Object.entries(areas).map(([k,a])=>`<a href="#${a[1][0][0]}" ${r.area===k?'aria-current="true"':''}>${a[0]}</a>`).join('');
+ $('#nav').innerHTML=Object.entries(areas).map(([k,a])=>`<a href="#${a[1].find(x=>!x[2]||x[2]==='demo'&&can('demo')||x[2]==='lead'&&can('lead')||x[2]==='any'&&can('any')&&myTasks().some(t=>!t.done))[0]}" ${r.area===k?'aria-current="true"':''}>${a[0]}</a>`).join('');
  $('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
  $('#sub').innerHTML=areas[r.area]?areas[r.area][1].filter(x=>!x[2]||can(x[2])).map(([u,t])=>`<a href="#${u}" ${h===u?'aria-current="page"':''}>${t}</a>`).join(''):'';
  const el=$('#main-content');el.innerHTML='';
